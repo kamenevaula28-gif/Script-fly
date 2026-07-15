@@ -1,0 +1,44 @@
+-- FLY SCRIPT BY DEXST3RMORGAN (мини-версия)
+local p=game:GetService("Players").LocalPlayer
+local u=game:GetService("UserInputService")
+local r=game:GetService("RunService")
+local f,e=false,nil
+local g=Instance.new("ScreenGui",p.PlayerGui)
+local t=Instance.new("TextLabel",g)
+t.Size=UDim2.new(0,300,0,30)
+t.Position=UDim2.new(0.5,-150,0,10)
+t.BackgroundTransparency=0.3
+t.BackgroundColor3=Color3.fromRGB(10,10,30)
+t.Text="✈ BY DEXST3RMORGAN | Нажми G"
+t.TextColor3=Color3.fromRGB(100,180,255)
+t.TextScaled=true
+t.Font=Enum.Font.GothamBold
+u.InputBegan:Connect(function(i)
+if i.KeyCode==Enum.KeyCode.G then
+f=not f
+local c=p.Character
+if c then
+local h=c:FindFirstChildOfClass"Humanoid"
+local rp=c:FindFirstChild"HumanoidRootPart"
+if h and rp then
+if f then
+h.PlatformStand=true
+e=Instance.new("BodyVelocity",rp)
+e.MaxForce=Vector3.new(1e5,1e5,1e5)
+r.RenderStepped:Connect(function()
+if f and e then
+local d=Vector3.new()
+local cam=workspace.CurrentCamera
+if u:IsKeyDown(Enum.KeyCode.W)then d+=cam.CFrame.LookVector end
+if u:IsKeyDown(Enum.KeyCode.S)then d-=cam.CFrame.LookVector end
+if u:IsKeyDown(Enum.KeyCode.A)then d-=cam.CFrame.RightVector end
+if u:IsKeyDown(Enum.KeyCode.D)then d+=cam.CFrame.RightVector end
+if u:IsKeyDown(Enum.KeyCode.Space)then d+=Vector3.new(0,1,0)end
+if u:IsKeyDown(Enum.KeyCode.LeftControl)then d-=Vector3.new(0,1,0)end
+if d.Magnitude>0 then d=d.Unit end
+e.Velocity=d*50
+end end)
+else
+h.PlatformStand=false
+if e then e:Destroy()end
+end end end end end)
